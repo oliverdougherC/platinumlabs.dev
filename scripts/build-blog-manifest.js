@@ -53,6 +53,11 @@ function loadExistingManifest() {
   }
 }
 
+function isDraft(frontmatter) {
+  const value = String(frontmatter.draft || frontmatter.hidden || '').toLowerCase();
+  return value === 'true' || value === 'yes' || value === '1';
+}
+
 function main() {
   if (!fs.existsSync(BLOGS_DIR)) {
     console.error('blogs/ directory not found');
@@ -61,6 +66,7 @@ function main() {
 
   const existingCreatedAt = loadExistingManifest();
   const entries = [];
+  const drafts = [];
 
   for (const name of fs.readdirSync(BLOGS_DIR)) {
     if (!name.endsWith('.md')) continue;
@@ -70,6 +76,13 @@ function main() {
 
     const content = fs.readFileSync(filePath, 'utf8');
     const frontmatter = parseFrontmatter(content);
+
+    /* draft: true keeps the file in the repo but out of the manifest, so the
+       post is not listed and not reachable by #post=<slug>. */
+    if (isDraft(frontmatter)) {
+      drafts.push(name);
+      continue;
+    }
 
     /* Preserve existing createdAt; only use filesystem birthtime for new files */
     let createdAt;
@@ -106,7 +119,8 @@ function main() {
   });
 
   fs.writeFileSync(MANIFEST_PATH, JSON.stringify(entries, null, 2) + '\n');
-  console.log(`Wrote ${entries.length} entries to manifest.json`);
+  const skipped = drafts.length ? ` (${drafts.length} draft, not listed: ${drafts.join(', ')})` : '';
+  console.log(`Wrote ${entries.length} entries to manifest.json${skipped}`);
 }
 
 main();

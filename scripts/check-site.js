@@ -64,9 +64,21 @@ if (fs.existsSync(MANIFEST_PATH)) {
   }
 }
 
+/* Drafts live in the repo but are deliberately unpublished: the build script
+   leaves them out of the manifest, so they are neither listed nor reachable. */
+const drafts = new Set();
+for (const name of onDisk) {
+  const meta = parseFrontmatter(fs.readFileSync(path.join(BLOGS_DIR, name), 'utf8'));
+  const value = String((meta && (meta.draft || meta.hidden)) || '').toLowerCase();
+  if (value === 'true' || value === 'yes' || value === '1') drafts.add(name);
+}
+
 const listed = manifest.map((e) => e.filename);
-for (const f of onDisk.filter((f) => !listed.includes(f))) {
-  err(`${f} exists on disk but is NOT in blogs/manifest.json — it will not appear on the site. Run: npm run build:blog`);
+for (const f of onDisk.filter((f) => !listed.includes(f) && !drafts.has(f))) {
+  err(`${f} exists on disk but is NOT in blogs/manifest.json — it will not appear on the site. Run: npm run build:blog (or set "draft: true" in its frontmatter to keep it unpublished)`);
+}
+for (const f of listed.filter((f) => drafts.has(f))) {
+  err(`${f} is marked "draft: true" but is still listed in blogs/manifest.json — it is live on the site. Run: npm run build:blog`);
 }
 for (const f of listed.filter((f) => !onDisk.includes(f))) {
   err(`blogs/manifest.json lists ${f} but the file is missing — the blog engine will fail to fetch it. Run: npm run build:blog`);
@@ -77,6 +89,7 @@ const slugs = [];
 for (const name of onDisk) {
   const content = fs.readFileSync(path.join(BLOGS_DIR, name), 'utf8');
   const entry = manifest.find((e) => e.filename === name);
+  const isDraft = drafts.has(name);
 
   if (/\s/.test(name)) {
     err(`${name}: filename contains spaces. GitHub Pages 404s these — rename to a slug (e.g. ${slugify(name)}.md).`);
@@ -89,8 +102,9 @@ for (const name of onDisk) {
   if (!meta) {
     err(`${name}: no frontmatter block. Add:\n    ---\n    date: June 2 2026\n    title: My Post\n    ---`);
   } else {
-    if (!meta.title) err(`${name}: frontmatter is missing "title" (the sidebar falls back to the raw filename).`);
-    if (!meta.date) err(`${name}: frontmatter is missing "date" (post ordering falls back to file birthtime).`);
+    /* A draft is allowed to be unfinished; a published post is not. */
+    if (!meta.title) (isDraft ? warn : err)(`${name}: frontmatter is missing "title" (the sidebar falls back to the raw filename).`);
+    if (!meta.date) (isDraft ? warn : err)(`${name}: frontmatter is missing "date" (post ordering falls back to file birthtime).`);
     if (meta.date && entry && entry.date && entry.date !== meta.date) {
       err(`${name}: manifest date "${entry.date}" != frontmatter date "${meta.date}". Run: npm run build:blog`);
     }
@@ -101,8 +115,8 @@ for (const name of onDisk) {
     if (entry.slug !== expected) err(`${name}: manifest slug "${entry.slug}" != expected "${expected}".`);
     if (!entry.createdAt) err(`${name}: manifest entry has no createdAt.`);
   }
-  slugs.push(entry ? entry.slug : slugify(name));
-
+  /* Only published posts can collide on #post=<slug>. */
+  if (entry) slugs.push(entry.slug);
   /* marked renders these literally, so they show up as raw characters. */
   if (/^[^`\n]*==[^=\n]+==/m.test(content)) {
     warn(`${name}: contains Obsidian ==highlight== syntax, which renders literally. Use <mark>…</mark>.`);
@@ -135,7 +149,8 @@ if (errors.length) {
   console.error(`\nSite check failed: ${errors.length} error(s), ${warnings.length} warning(s).`);
   process.exit(1);
 }
+const draftNote = drafts.size ? `, ${drafts.size} draft(s) withheld: ${[...drafts].join(', ')}` : '';
 console.log(
-  `Site check passed: ${onDisk.length} post(s) in sync with manifest.json, all page assets resolve` +
+  `Site check passed: ${listed.length} published post(s) in sync with manifest.json, all page assets resolve${draftNote}` +
   `${warnings.length ? ` (${warnings.length} warning(s))` : ''}.`
 );

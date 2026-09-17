@@ -106,15 +106,18 @@
     return div.innerHTML;
   }
 
+  /* --- Find a listed post by slug (null when unpublished or unknown) --- */
+  function findPost(slug) {
+    if (!slug) return null;
+    for (var i = 0; i < posts.length; i++) {
+      if (posts[i].slug === slug) return posts[i];
+    }
+    return null;
+  }
+
   /* --- Render post --- */
   function renderPost(slug) {
-    var post = null;
-    for (var i = 0; i < posts.length; i++) {
-      if (posts[i].slug === slug) {
-        post = posts[i];
-        break;
-      }
-    }
+    var post = findPost(slug);
     if (!post) return;
 
     currentSlug = slug;
@@ -202,15 +205,17 @@
         posts = sortPosts(loadedPosts);
 
         var slug = hashToSlug();
-        if (!slug) {
-          /* Default to first (newest) post */
+        if (!findPost(slug)) {
+          /* No hash, or a hash that no longer resolves — a bookmark or shared
+             link to a post that has since been unpublished. Fall back to the
+             newest listed post instead of rendering an empty page. */
           slug = posts.length > 0 ? posts[0].slug : null;
           if (slug) {
             window.location.hash = '#post=' + slug;
           }
         }
 
-        if (slug) {
+        if (findPost(slug)) {
           renderPost(slug);
         }
       })

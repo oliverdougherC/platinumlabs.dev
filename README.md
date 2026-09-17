@@ -52,6 +52,27 @@ step 3, CI fails and tells you.
 Posts are plain markdown: `==text==` (Obsidian highlight) is not supported and
 renders literally — use `<mark>text</mark>`.
 
+## Taking a post off the site
+
+Add `draft: true` to the frontmatter and rebuild:
+
+```markdown
+---
+date: June 2 2026
+title: Nvidia RTX Spark
+draft: true
+---
+```
+
+`npm run build:blog` then leaves it out of the manifest: the post is not listed
+in the sidebar and `#post=<slug>` no longer resolves, but the file stays in the
+repo. Old links to a retired post fall back to the newest post rather than
+showing an empty page. Delete `draft: true` and rebuild to republish.
+
+Note the file is still served if someone has its direct
+`/blogs/<slug>.md` URL — the manifest controls what the site shows, not access
+to the file.
+
 ## Working locally
 
 ```sh
