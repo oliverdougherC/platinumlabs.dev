@@ -19,11 +19,13 @@ function slugify(filename) {
 }
 
 function parseFrontmatter(content) {
-  const match = content.match(/^---\n([\s\S]*?)\n---/);
+  /* CRLF-tolerant: with core.autocrlf=true a Windows checkout has \r\n on disk,
+     and a \n-only regex silently yields no date for every post. */
+  const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (!match) return {};
 
   const result = {};
-  for (const line of match[1].split('\n')) {
+  for (const line of match[1].split(/\r?\n/)) {
     const sep = line.indexOf(':');
     if (sep === -1) continue;
     const key = line.slice(0, sep).trim();

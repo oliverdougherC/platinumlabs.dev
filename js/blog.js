@@ -15,7 +15,10 @@
 
   /* --- Frontmatter parser --- */
   function parseFrontmatter(content) {
-    var match = content.match(/^---\n([\s\S]*?)\n---\n?/);
+    /* CRLF-tolerant: a Windows working copy (core.autocrlf) serves these files
+       with \r\n, and local previews must parse the same as the LF blobs GitHub
+       Pages serves. */
+    var match = content.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
     if (!match) return { meta: {}, body: content };
 
     var meta = {};
