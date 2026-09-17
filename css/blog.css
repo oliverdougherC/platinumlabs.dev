@@ -162,8 +162,9 @@
 
 .blog-body {
   font-family: var(--font-body-text);
-  font-weight: 200;
-  font-size: 1.1rem;
+  font-weight: 400;
+  /* Scale is driven by the reader controls; defaults to the original size. */
+  font-size: calc(1.1rem * var(--body-font-scale, 1));
   line-height: 1.8;
   color: var(--schematic-text);
   min-height: 60vh;
@@ -487,7 +488,7 @@
   display: block;
   text-align: center;
   margin: 2rem 0;
-  font-size: 1.3rem;
+  font-size: calc(1.3rem * var(--body-font-scale, 1));
   padding: 1.5rem;
   overflow-x: auto;
 }
@@ -502,7 +503,7 @@
   max-width: 100%;
   border-collapse: collapse;
   margin: 2rem 0;
-  font-size: 0.95rem;
+  font-size: calc(0.95rem * var(--body-font-scale, 1));
   line-height: 1.6;
 }
 
@@ -522,7 +523,7 @@
 
 .blog-body > table td {
   font-family: var(--font-body-text);
-  font-weight: 200;
+  font-weight: 400;
   color: var(--schematic-text);
   padding: 0.65rem 1rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -540,11 +541,158 @@
 /* Responsive: smaller padding on narrow screens */
 @media (max-width: 900px) {
   .blog-body > table {
-    font-size: 0.85rem;
+    font-size: calc(0.85rem * var(--body-font-scale, 1));
   }
 
   .blog-body > table th,
   .blog-body > table td {
     padding: 0.5rem 0.65rem;
+  }
+}
+
+/*
+ * Reader controls (built by js/blog-reader-controls.js)
+ * Fixed top-right "Aa" toggle + settings panel. Styled after the schematic
+ * chrome (same border/flare language as .blog-code-copy). All sizes here are
+ * fixed in rem: the panel is page chrome, so it must stay stable and legible
+ * no matter which reader preferences are active.
+ */
+.reader-controls {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: var(--z-toast, 500);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  font-family: var(--font-interface);
+}
+
+/* The global accent outline is nearly invisible on black; use the flare. */
+.reader-controls :focus-visible {
+  outline-color: var(--schematic-flare, #FED0BB);
+}
+
+.reader-toggle {
+  appearance: none;
+  background: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: var(--schematic-text, #FFFFFF);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  padding: 0.45rem 0.7rem;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.reader-toggle:hover,
+.reader-toggle[aria-expanded="true"] {
+  color: var(--schematic-flare, #FED0BB);
+  border-color: var(--schematic-flare, #FED0BB);
+  background: rgba(254, 208, 187, 0.08);
+}
+
+.reader-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  /* Opaque: it floats above scrolled article text. */
+  background: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 1rem;
+  width: min(17rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 4.5rem);
+  overflow-y: auto;
+}
+
+/* Counteract UA [hidden] specificity if display is ever redeclared above. */
+.reader-panel[hidden] {
+  display: none;
+}
+
+.reader-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #888888;
+}
+
+.reader-fonts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+}
+
+.reader-font-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--schematic-text, #FFFFFF);
+  font-size: 0.85rem;
+  line-height: 1.2;
+  padding: 0.5rem 0.4rem;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.reader-font-btn:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.reader-font-btn[aria-pressed="true"] {
+  color: var(--schematic-flare, #FED0BB);
+  border-color: var(--schematic-flare, #FED0BB);
+  background: rgba(254, 208, 187, 0.08);
+}
+
+.reader-size {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.reader-step {
+  appearance: none;
+  width: 2rem;
+  height: 2rem;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--schematic-text, #FFFFFF);
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.reader-step:hover:not(:disabled) {
+  color: var(--schematic-flare, #FED0BB);
+  border-color: var(--schematic-flare, #FED0BB);
+  background: rgba(254, 208, 187, 0.08);
+}
+
+.reader-step:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.reader-scale {
+  min-width: 3.5em;
+  text-align: center;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  color: var(--schematic-text, #FFFFFF);
+}
+
+/* Keep the panel clear of the content's top padding on narrow screens. */
+@media (max-width: 900px) {
+  .reader-controls {
+    top: 1.25rem;
+    right: 1rem;
   }
 }

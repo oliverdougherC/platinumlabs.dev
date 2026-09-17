@@ -17,7 +17,7 @@
  * Flare:  #FF6700 (Pumpkin Spice) for landing-page accents
  * Type:   Display  -> JetBrains Mono (Extra Bold, 800)
  *         Subtitle/Interface -> Inter (Regular, 400)
- *         Body     -> JetBrains Mono (Light, 200)
+ *         Body     -> Helvetica (Regular, 400)
  */
 
 /* ========================================
@@ -58,7 +58,9 @@ body.schematic-mode {
   /* Per Design.md — Typography */
   --font-display: 'JetBrains Mono', 'Fira Code', 'Menlo', 'Consolas', monospace;
   --font-interface: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --font-body-text: 'JetBrains Mono', 'Fira Code', 'Menlo', 'Consolas', monospace;
+  --font-body-text: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  /* Body text multiplier — set inline on <body> by the reader controls. */
+  --body-font-scale: 1;
 }
 
 body.schematic-mode .tag {
