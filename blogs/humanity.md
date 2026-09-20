@@ -11,8 +11,6 @@ Fortunately, we are not lizards. We do look up at the night sky and dream. What'
 
 The truly strange part is that we don't even need the promise of an answer. We have a remarkable ability to confuse and concern ourselves with the unanswerable. A question doesn't even need to imply the existence of an answer for us to ask it, obsess over it, and become completely enamored with it. Tell us something cannot be known and, if anything, you've only made it more interesting.
 
-We just can't help ourselves. Its like this obsession we have with the unknown is hardwired into our brain. 
-
 We seem incapable of leaving the unknown alone. A mystery doesn't just sit quietly in the mind; it nags at us. It pokes at our brains softly but persistently, reminding us of its presence and demanding that we address it. The moment we notice a gap in our understanding, we turn the absence itself into a problem.
 
 We tend to think of problems as unpleasant things, which is an issue of semantics. When people complain about having “problems,” they're usually talking about debt, a bad relationship, losing a job, or some other miserable circumstance. Meanwhile, the hundreds of little problems our brains happily chew through every day barely register as problems at all. 
