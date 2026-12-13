@@ -1,0 +1,57 @@
+@font-face {
+  font-family: "Radio Grotesk";
+  src: local("PP Radio Grotesk Bold"),
+    local("PPRadioGrotesk-Bold"),
+    url("../assets/fonts/pp-radio-grotesk.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+body {
+  margin: 0;
+  background: #000;
+  color: #fff;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto minmax(0, 7fr);
+  place-items: center;
+  min-height: 100svh;
+  overflow: clip;
+}
+
+.hero {
+  grid-row: 2;
+  position: relative;
+  container-type: inline-size;
+  width: max(42rem, min(100vw, 187.7svh));
+}
+
+.hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mask: url("../assets/art/hero-edge-mask.svg") center / min(100%, 100vw) 100% no-repeat;
+}
+
+.hero h1 {
+  position: absolute;
+  top: 53%;
+  left: 47%;
+  width: 42%;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  font-family: "Radio Grotesk", "Helvetica Neue", Arial, sans-serif;
+  font-size: max(1.125rem, min(3.4755cqw, 6.6vw));
+  font-weight: 700;
+  line-height: 1.07;
+  letter-spacing: -0.035em;
+  text-align: center;
+}
+
+.hero h1 span {
+  display: block;
+}

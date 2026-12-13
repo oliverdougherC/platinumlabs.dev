@@ -1,0 +1,1 @@
+not chasing size, chase efficiency. efficiency always wins. history favors efficiency

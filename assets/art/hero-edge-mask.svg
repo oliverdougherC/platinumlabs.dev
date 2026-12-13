@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3600 1918" preserveAspectRatio="none">
+  <defs>
+    <filter id="feather" x="0" y="0" width="3600" height="1918" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="24" result="soft-edge"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".027 .019" numOctaves="3" seed="24" result="grain"/>
+      <feDisplacementMap in="soft-edge" in2="grain" scale="74" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <path fill="white" filter="url(#feather)" d="
+    M 78 315
+    C 78 166 178 78 329 75
+    C 564 66 740 92 969 74
+    S 1350 69 1543 79
+    S 1936 60 2151 72
+    S 2477 89 2674 74
+    S 3027 66 3254 77
+    C 3419 85 3519 174 3523 323
+    C 3528 547 3502 694 3519 921
+    S 3513 1323 3521 1500
+    C 3525 1711 3452 1824 3250 1837
+    C 2991 1858 2829 1829 2606 1842
+    S 2248 1830 2046 1841
+    S 1653 1853 1446 1841
+    S 1079 1840 866 1847
+    S 550 1828 346 1839
+    C 146 1850 82 1725 79 1525
+    C 75 1311 94 1167 79 949
+    S 77 574 78 315
+    Z"/>
+</svg>
