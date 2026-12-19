@@ -1,12 +1,3 @@
-@font-face {
-  font-family: "Radio Grotesk";
-  src: local("PP Radio Grotesk Bold"),
-    local("PPRadioGrotesk-Bold"),
-    url("../assets/fonts/pp-radio-grotesk.woff2") format("woff2");
-  font-weight: 700;
-  font-display: swap;
-}
-
 body {
   margin: 0;
   background: #000;
@@ -14,12 +5,12 @@ body {
   font-family: "Helvetica Neue", Arial, sans-serif;
 }
 
-main {
+.opening {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr) auto minmax(0, 7fr);
+  grid-template-rows: minmax(0, 1fr) auto minmax(0, 2fr);
   place-items: center;
-  min-height: 100svh;
+  min-height: min(100svh, max(42rem * .533, 53.3vw) + 10rem);
   overflow: clip;
 }
 
@@ -39,16 +30,17 @@ main {
 
 .hero h1 {
   position: absolute;
-  top: 53%;
-  left: 47%;
-  width: 42%;
+  top: 52%;
+  /* Follow the clearing between the cliffs, even when the sides are cropped. */
+  left: max(46.5%, 50% - 5vw);
+  width: max-content;
   margin: 0;
   transform: translate(-50%, -50%);
-  font-family: "Radio Grotesk", "Helvetica Neue", Arial, sans-serif;
-  font-size: max(1.125rem, min(3.4755cqw, 6.6vw));
-  font-weight: 700;
-  line-height: 1.07;
-  letter-spacing: -0.035em;
+  font-family: "STIX Two Text", "Times New Roman", serif;
+  font-size: min(3.2cqw, 6.3vw);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
   text-align: center;
 }
 

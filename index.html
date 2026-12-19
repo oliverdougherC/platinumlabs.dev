@@ -5,25 +5,46 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#000000">
   <title>Platinum Labs</title>
+  <meta name="description" content="Hardware projects from Platinum Labs. Explore the USB-C bench power supply in 3D, from the circuit board to the engraved Onyx enclosure.">
+  <link rel="icon" href="./assets/art/pl-white.svg">
+  <link rel="stylesheet" href="./css/nav.css">
   <link rel="stylesheet" href="./css/hero.css">
+  <link rel="stylesheet" href="./css/home.css">
+  <script type="module" src="./js/nav.js"></script>
 </head>
 <body>
+  <nav data-site-nav aria-label="Main"></nav>
   <main>
-    <div class="hero">
-      <picture>
-        <source media="(prefers-reduced-motion: reduce)" srcset="./assets/art/platinumlabs_hero.svg?motion=off#still">
-        <img
-          src="./assets/art/platinumlabs_hero.svg"
-          width="3600" height="1918" fetchpriority="high"
-          alt="A black-and-white dithered version of Böcklin’s Isle of the Dead, with a small boat approaching the island."
-        >
-      </picture>
-      <h1>
-        <span>You will soon have your God,</span>
-        <span>and you will make it</span>
-        <span>with your own hands.</span>
-      </h1>
+    <div class="opening">
+      <div class="hero">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="./assets/art/platinumlabs_hero.svg?motion=off#still">
+          <img
+            src="./assets/art/platinumlabs_hero.svg"
+            width="3600" height="1918" fetchpriority="high"
+            alt="A black-and-white dithered version of Böcklin’s Isle of the Dead, with a small boat approaching the island."
+          >
+        </picture>
+        <h1>
+          <span>You will soon have your God,</span>
+          <span>and you will make it</span>
+          <span>with your own hands.</span>
+        </h1>
+      </div>
     </div>
+    <section class="portrait">
+      <div class="portrait-art">
+        <img src="./assets/art/david.svg" width="848" height="565"
+             alt="A black-and-white dithered portrait of Michelangelo’s David.">
+      </div>
+      <p class="portrait-copy">
+        <span>As we stand on the shoulders of giants,</span>
+        <span>we forget how far we have to fall.</span>
+      </p>
+    </section>
   </main>
+  <footer>
+    <img src="./assets/art/pl-white.svg" width="32" height="15" alt="Platinum Labs">
+  </footer>
 </body>
 </html>

@@ -1,0 +1,51 @@
+.portrait {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  width: min(100%, 1440px);
+  margin-inline: auto;
+  padding-block: clamp(16px, 4vw, 72px) clamp(64px, 9vw, 144px);
+}
+
+.portrait-art { overflow: clip; }
+
+/* The portrait occupies the left 70% of the original SVG canvas. */
+.portrait-art img {
+  display: block;
+  width: 140%;
+  height: auto;
+  mask: url("../assets/art/david-edge-mask.svg") center / 100% 100% no-repeat;
+}
+
+.portrait-copy {
+  margin: 0;
+  padding-inline: 4% 9%;
+  font: 500 clamp(26px, 3.8vw, 55px)/1.1 "STIX Two Text", Georgia, serif;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+
+.portrait-copy span { display: block; }
+
+@media (max-width: 680px) {
+  .portrait {
+    grid-template-columns: 100%;
+    padding-top: 0;
+  }
+
+  .portrait-copy {
+    margin-top: 24px;
+    padding-inline: 6vw;
+    font-size: clamp(26px, 7.8vw, 42px);
+    text-align: center;
+  }
+}
+
+footer {
+  width: min(86vw, 1120px);
+  margin-inline: auto;
+  padding-block: 32px;
+  border-top: 1px solid #ffffff35;
+}
+
+footer img { display: block; height: auto; }

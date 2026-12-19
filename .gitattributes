@@ -1,10 +1,6 @@
-# Normalize line endings so the checked-out working copy matches the committed
-# blobs. Without this, core.autocrlf=true rewrites text files to CRLF on Windows
-# checkouts, which breaks the frontmatter parsers that read blogs/*.md from disk.
+# Keep source files consistent across platforms.
 * text=auto eol=lf
 
-# Blog posts and the generated manifest must always be LF: the site's own
-# markdown/frontmatter parser reads them at build time and in the browser.
 *.md   text eol=lf
 *.json text eol=lf
 *.html text eol=lf
@@ -25,6 +21,8 @@
 *.webp binary
 *.woff binary
 *.woff2 binary
+*.glb  binary
+*.wasm binary
 
 # No language-specific diffs.
 *.svg diff

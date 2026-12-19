@@ -1,0 +1,97 @@
+@font-face {
+  font-family: "STIX Two Text";
+  src: url("../assets/fonts/stix-two-text-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/* Keep native scrolling and keyboard navigation without visible scrollbars. */
+* {
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+[data-site-nav] {
+  position: fixed;
+  z-index: 10;
+  top: max(env(safe-area-inset-top), clamp(8px, 1.5vw, 20px));
+  left: clamp(18px, 2.6vw, 44px);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font: 500 14px/1 "Helvetica Neue", Arial, sans-serif;
+  color: white;
+  filter: drop-shadow(0 1px 5px #000a);
+}
+
+/* Keep the controls legible over the white stippling in the home artwork. */
+[data-site-nav]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -48px -80px;
+  background: radial-gradient(ellipse, #000 15%, #000e 38%, transparent 71%);
+  pointer-events: none;
+}
+
+[data-site-nav] a,
+[data-site-nav] summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+[data-site-nav] details {
+  position: relative;
+}
+
+[data-site-nav] summary {
+  gap: 9px;
+  list-style: none;
+}
+
+[data-site-nav] summary::-webkit-details-marker {
+  display: none;
+}
+
+[data-site-nav] summary::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+[data-site-nav] [open] summary::after {
+  transform: translateY(1px) rotate(225deg);
+}
+
+[data-site-nav] :is(summary, .home-link):hover {
+  opacity: .8;
+}
+
+.project-links {
+  position: absolute;
+  left: -16px;
+  min-width: 148px;
+  padding: 4px;
+  border: 1px solid #ffffff26;
+  border-radius: 10px;
+  background: #121212f5;
+}
+
+.project-links a {
+  padding: 0 12px;
+  border-radius: 6px;
+}
+
+.project-links a:is(:hover, :focus-visible) {
+  background: #ffffff14;
+}

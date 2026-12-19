@@ -1,14 +1,18 @@
 {
-  "name": "pl-blog",
+  "name": "platinumlabs.dev",
   "version": "1.0.0",
   "private": true,
-  "description": "Standalone static blog.",
+  "description": "Platinum Labs hardware projects.",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
-    "build:blog": "node scripts/build-blog-manifest.js",
+    "build:viewer": "node scripts/build-viewer.js",
     "check": "node scripts/check-site.js",
     "serve": "npx --yes serve@14 -l 4173 ."
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "three": "0.180.0"
   }
 }

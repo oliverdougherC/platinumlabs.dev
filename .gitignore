@@ -3,3 +3,9 @@ output/
 .DS_Store
 .obsidian/
 .playwright-mcp/
+
+# Keep the local engineering archive and earlier renders out of GitHub Pages.
+/assets/models/onyx-v1.15.1.*
+/assets/models/pl115-*
+/assets/models/Platinum-Labs-PSU-v1.15.1-Onyx-Web-Rev/*
+!/assets/models/Platinum-Labs-PSU-v1.15.1-Onyx-Web-Rev/Views/

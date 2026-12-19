@@ -1,10 +1,5 @@
 name: site checks
 
-# GitHub Pages serves this repo as-is (no build step), which means
-# blogs/manifest.json is committed by hand and can silently go stale —
-# a post that is not in the manifest simply never appears on the site.
-# These checks make that state fail loudly instead.
-
 on:
   push:
     branches: [main]
@@ -20,18 +15,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-
-      - name: Rebuild the post manifest
-        run: node scripts/build-blog-manifest.js
-
-      - name: Fail when blogs/manifest.json is out of date
-        run: |
-          if ! git diff --exit-code -- blogs/manifest.json; then
-            echo "::error::blogs/manifest.json does not match blogs/*.md."
-            echo "::error::Run 'npm run build:blog' locally and commit the result."
-            git diff -- blogs/manifest.json
-            exit 1
-          fi
 
       - name: Site checks
         run: node scripts/check-site.js
