@@ -1,0 +1,49 @@
+body {
+  margin: 0;
+  background: #000;
+  color: #fff;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+.opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto minmax(0, 2fr);
+  place-items: center;
+  min-height: min(100svh, max(42rem * .533, 53.3vw) + 10rem);
+  overflow: clip;
+}
+
+.hero {
+  grid-row: 2;
+  position: relative;
+  container-type: inline-size;
+  width: max(42rem, min(100vw, 187.7svh));
+}
+
+.hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mask: url("../assets/art/hero-edge-mask.svg") center / min(100%, 100vw) 100% no-repeat;
+}
+
+.hero h1 {
+  position: absolute;
+  top: 52%;
+  /* Follow the clearing between the cliffs, even when the sides are cropped. */
+  left: max(46.5%, 50% - 5vw);
+  width: max-content;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  font-family: "STIX Two Text", "Times New Roman", serif;
+  font-size: min(3.2cqw, 6.3vw);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-align: center;
+}
+
+.hero h1 span {
+  display: block;
+}

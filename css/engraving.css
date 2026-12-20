@@ -1,0 +1,11 @@
+.engraving {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+
+img[data-dither] { filter: grayscale(1) contrast(1.55); }
+canvas.engraving { image-rendering: pixelated; }

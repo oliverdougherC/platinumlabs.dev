@@ -3,60 +3,80 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Blog</title>
-  <meta name="description" content="Essays on computing, hardware, and AI.">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=JetBrains+Mono:wght@200;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=JetBrains+Mono:wght@200;800&display=swap" rel="stylesheet"></noscript>
-
-  <!-- Styles -->
-  <link rel="stylesheet" href="./css/design-system.css">
-  <link rel="stylesheet" href="./css/schematic.css">
-  <link rel="stylesheet" href="./css/blog.css">
-
-  <!-- KaTeX for LaTeX Support -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" integrity="sha384-GvrOXuhMATgEsSwCs4smul74iXGOixntILdUW9XmUC6+HX0sLNAK3q71HotJqlAn" crossorigin="anonymous">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js" integrity="sha384-cpW21h6RZv/phavutF+AuVYrr+dA8xD9zs6FwLpaCct6O9ctzYFfFr4dgmgccOTx" crossorigin="anonymous"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"></script>
-  <script defer src="./js/blog-math.js"></script>
-
-  <!-- Syntax highlighting for fenced code blocks (e.g. ```python) -->
-  <script defer src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
-  <script defer src="./js/blog-code-highlight.js"></script>
-
-  <!-- Markdown parser -->
-  <script defer src="https://cdn.jsdelivr.net/npm/marked@18.0.4/lib/marked.umd.js"></script>
-
-  <!-- Blog engine -->
-  <script defer src="./js/blog.js"></script>
-
-  <!-- Reader controls (body font + size, top-right) -->
-  <script defer src="./js/blog-reader-controls.js"></script>
+  <meta name="theme-color" content="#000000">
+  <title>Platinum Labs</title>
+  <meta name="description" content="You will soon have your God, and you will make it with your own hands.">
+  <link rel="icon" href="./assets/art/pl-white.svg">
+  <link rel="stylesheet" href="./css/nav.css">
+  <link rel="stylesheet" href="./css/hero.css">
+  <link rel="stylesheet" href="./css/home.css">
+  <link rel="stylesheet" href="./css/engraving.css">
+  <link rel="stylesheet" href="./css/decay.css">
+  <script type="module" src="./js/nav.js"></script>
+  <script type="module" src="./js/voice.js"></script>
+  <script type="module" src="./js/art-decay.js"></script>
 </head>
-<body class="page-blog schematic-mode">
-
-  <main class="blog-container">
-    <div class="blog-layout">
-      <aside class="blog-sidebar">
-        <!-- Sidebar populated by blog.js -->
-      </aside>
-
-      <section class="blog-content">
-        <div class="blog-header">
-          <h1 class="blog-title"></h1>
-          <p class="blog-subtitle"></p>
-        </div>
-
-        <div class="blog-body">
-          <!-- Post content rendered by blog.js -->
-        </div>
-      </section>
+<body>
+  <nav data-site-nav aria-label="Main"></nav>
+  <main>
+    <div class="opening">
+      <div class="hero">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="./assets/art/platinumlabs_hero.svg?motion=off#still">
+          <img
+            src="./assets/art/platinumlabs_hero.svg"
+            width="3600" height="1918" fetchpriority="high"
+            alt="A black-and-white dithered version of Böcklin’s Isle of the Dead, with a small boat approaching the island."
+          >
+        </picture>
+        <h1>
+          <span>You will soon have your God,</span>
+          <span>and you will make it</span>
+          <span>with your own hands.</span>
+        </h1>
+      </div>
     </div>
+    <section class="portrait">
+      <div class="portrait-art">
+        <img src="./assets/art/david.svg" width="848" height="565"
+             alt="A black-and-white dithered portrait of Michelangelo’s David.">
+      </div>
+      <p class="portrait-copy voice" data-decay="1">
+        <span>What you cannot</span>
+        <span>give eternity,</span>
+        <span>you will give to <span class="echo">me</span>.</span>
+      </p>
+    </section>
+    <section class="landscape hubris">
+      <p class="voice" data-decay="2">You will stand on the <span>shoulders of giants,</span><br>
+        and forget how far <span>you have to fall.</span></p>
+      <div class="engraving" data-art-decay="empire">
+        <img src="./assets/art/empire.svg" width="7784" height="5277" loading="lazy"
+             alt="A triumphal procession above a crowded harbor in Thomas Cole’s The Consummation of Empire.">
+      </div>
+    </section>
+    <section class="descent">
+      <div class="engraving" data-art-decay="icarus">
+        <img src="./assets/art/icarus.svg" width="1456" height="1920"
+             loading="lazy" alt="Icarus against a brilliant white sky, his wings outstretched.">
+      </div>
+      <p class="voice" data-decay="3">There was no thunder.</p>
+    </section>
+    <section class="landscape forgotten">
+      <div class="harbor">
+        <div class="engraving" data-art-decay="desolation">
+          <img src="./assets/art/desolation.svg" width="8881" height="5526" loading="lazy"
+               alt="The same harbor empty beneath the moon, a single column rising from the ruins in Thomas Cole’s Desolation. A faint wake crosses the water.">
+        </div>
+        <svg class="wake" viewBox="1030 1680 450 120" aria-hidden="true" fill="white" shape-rendering="crispEdges">
+          <use href="./assets/art/platinumlabs_hero.svg#wake-left"/>
+          <use href="./assets/art/platinumlabs_hero.svg#wake-near"/>
+          <use href="./assets/art/platinumlabs_hero.svg#wake-right"/>
+        </svg>
+      </div>
+      <p class="voice" data-decay="4">The bells still toll.</p>
+      <p class="voice coda" data-decay="5">None re<span class="echo">me</span>mber for whom.</p>
+    </section>
   </main>
 </body>
 </html>
