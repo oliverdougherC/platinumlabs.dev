@@ -1,15 +1,22 @@
 #!/usr/bin/env node
-// Run with node scripts/build-hero-mask.js [hero|david]. The site serves the result as-is.
+// Run with node scripts/build-hero-mask.js <artwork>. The site serves the result as-is.
 const fs = require('node:fs');
 const path = require('node:path');
 
-// Match the native dither dots, 5 × 5 in the painting and 2 × 2 in David.
+// [source width, source height, pixels per dot, decay depth in dots]
+const grids = {
+  hero: [3600, 1918, 5, 52],
+  david: [848, 565, 2, 46],
+  empire: [7784, 5277, 13, 44],
+  icarus: [1456, 1920, 4, 50],
+  desolation: [8881, 5526, 22, 76],
+  gate: [1280, 1050, 2, 104]
+};
 const target = process.argv[2] || 'hero';
-if (!['hero', 'david'].includes(target)) throw new Error('Expected hero or david');
-const portrait = target === 'david';
-const width = portrait ? 848 / 2 : 3600 / 5;
-const height = portrait ? 565 / 2 : 1918 / 5;
-const depth = portrait ? 46 : 52;
+if (!Object.hasOwn(grids, target)) throw new Error(`Expected one of ${Object.keys(grids).join(', ')}`);
+const [w, h, dot, depth] = grids[target];
+const width = w / dot;
+const height = h / dot;
 
 // Stable grain, including when the browser resizes or the boat moves.
 let seed = 419;
@@ -41,13 +48,31 @@ const specks = noise(5);
 function survives(x, y) {
   const reach = depth * (1 + patches(x, y) * 0.85 + specks(x, y) * 0.4);
   // Only the bottom edge of the arm and torso meets the portrait's crop.
-  if (portrait) {
+  if (target === 'david') {
     // Hide the faint seam where the SVG's white backing meets the top row.
     return random() < smooth((height - y - 2) / reach) ** 1.3 && y > 2;
   }
   const dx = Math.min(x, width - x);
+  if (target === 'gate') {
+    // Exclude the print's white border and leave black behind the inscription.
+    const sides = smooth((dx - 16) / reach);
+    const top = smooth((y - 18) / reach);
+    const bottom = smooth((height - y - 45) / (reach * .85));
+    return random() < (sides * top * bottom) ** 1.5;
+  }
+  if (target === 'desolation') {
+    // Break up the sky and banks. Spare the capital of the solitary column,
+    // which reaches almost to the top edge, and the reflection below the moon.
+    const column = smooth((32 - Math.abs(x - width * .264)) / 20);
+    const water = smooth((68 - Math.abs(x - width * .54)) / 50);
+    const erosion = reach * (1 + specks(x, y) * .55);
+    const sides = smooth((dx - 3) / (erosion * 1.25));
+    const top = smooth((y - 3) / (erosion * (1 - .75 * column)));
+    const base = smooth((height - y - 4) / (erosion * (1 - .38 * water)));
+    return random() < (sides * top * base) ** 1.55;
+  }
   // Keep the moving wake clear in the lower middle, including on narrow crops.
-  const bottomReach = Math.min(reach, 24 + depth * smooth((110 - dx) / 70));
+  const bottomReach = target === 'hero' ? Math.min(reach, 24 + depth * smooth((110 - dx) / 70)) : reach;
   // Loss from both edges compounds in the corners. No intermediate opacity.
   const density = smooth((dx - 2) / reach) * smooth((y - 2) / reach)
     * smooth((height - y - 2) / bottomReach);
@@ -56,11 +81,11 @@ function survives(x, y) {
 
 // Combine consecutive dots into horizontal runs, including the solid center.
 const rows = [];
-for (let y = 0; y < height; y++) {
+for (let y = 0; y < Math.ceil(height); y++) {
   let row = '';
   let start = 0;
-  for (let x = 0; x <= width; x++) {
-    if (x < width && survives(x + 0.5, y + 0.5)) continue;
+  for (let x = 0; x <= Math.ceil(width); x++) {
+    if (x < Math.ceil(width) && survives(x + 0.5, y + 0.5)) continue;
     if (x > start) row += `M${start} ${y}h${x - start}v1H${start}z`;
     start = x + 1;
   }

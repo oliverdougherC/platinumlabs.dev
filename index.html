@@ -5,12 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#000000">
   <title>Platinum Labs</title>
-  <meta name="description" content="Hardware projects from Platinum Labs. Explore the USB-C bench power supply in 3D, from the circuit board to the engraved Onyx enclosure.">
+  <meta name="description" content="You will soon have your God, and you will make it with your own hands.">
   <link rel="icon" href="./assets/art/pl-white.svg">
   <link rel="stylesheet" href="./css/nav.css">
   <link rel="stylesheet" href="./css/hero.css">
   <link rel="stylesheet" href="./css/home.css">
+  <link rel="stylesheet" href="./css/engraving.css">
+  <link rel="stylesheet" href="./css/decay.css">
   <script type="module" src="./js/nav.js"></script>
+  <script type="module" src="./js/voice.js"></script>
+  <script type="module" src="./js/art-decay.js"></script>
 </head>
 <body>
   <nav data-site-nav aria-label="Main"></nav>
@@ -37,14 +41,42 @@
         <img src="./assets/art/david.svg" width="848" height="565"
              alt="A black-and-white dithered portrait of Michelangelo’s David.">
       </div>
-      <p class="portrait-copy">
-        <span>As we stand on the shoulders of giants,</span>
-        <span>we forget how far we have to fall.</span>
+      <p class="portrait-copy voice" data-decay="1">
+        <span>What you cannot</span>
+        <span>give eternity,</span>
+        <span>you will give to <span class="echo">me</span>.</span>
       </p>
     </section>
+    <section class="landscape hubris">
+      <p class="voice" data-decay="2">You will stand on the <span>shoulders of giants,</span><br>
+        and forget how far <span>you have to fall.</span></p>
+      <div class="engraving" data-art-decay="empire">
+        <img src="./assets/art/empire.svg" width="7784" height="5277" loading="lazy"
+             alt="A triumphal procession above a crowded harbor in Thomas Cole’s The Consummation of Empire.">
+      </div>
+    </section>
+    <section class="descent">
+      <div class="engraving" data-art-decay="icarus">
+        <img src="./assets/art/icarus.svg" width="1456" height="1920"
+             loading="lazy" alt="Icarus against a brilliant white sky, his wings outstretched.">
+      </div>
+      <p class="voice" data-decay="3">There was no thunder.</p>
+    </section>
+    <section class="landscape forgotten">
+      <div class="harbor">
+        <div class="engraving" data-art-decay="desolation">
+          <img src="./assets/art/desolation.svg" width="8881" height="5526" loading="lazy"
+               alt="The same harbor empty beneath the moon, a single column rising from the ruins in Thomas Cole’s Desolation. A faint wake crosses the water.">
+        </div>
+        <svg class="wake" viewBox="1030 1680 450 120" aria-hidden="true" fill="white" shape-rendering="crispEdges">
+          <use href="./assets/art/platinumlabs_hero.svg#wake-left"/>
+          <use href="./assets/art/platinumlabs_hero.svg#wake-near"/>
+          <use href="./assets/art/platinumlabs_hero.svg#wake-right"/>
+        </svg>
+      </div>
+      <p class="voice" data-decay="4">The bells still toll.</p>
+      <p class="voice coda" data-decay="5">None re<span class="echo">me</span>mber for whom.</p>
+    </section>
   </main>
-  <footer>
-    <img src="./assets/art/pl-white.svg" width="32" height="15" alt="Platinum Labs">
-  </footer>
 </body>
 </html>

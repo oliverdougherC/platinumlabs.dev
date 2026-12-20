@@ -1,0 +1,48 @@
+/* Permanent wear stays put under the intermittent faults. */
+[data-decay] {
+  position: relative;
+  --dot: clamp(1px, .05em, 2.5px);
+  mask-image: var(--dead-pixels, none);
+  mask-size: calc(384 * var(--dot)) calc(96 * var(--dot));
+}
+
+[data-art-decay] { position: relative; overflow: clip; }
+[data-art-decay] img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pixel-fault, [data-art-decay] canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+.pixel-fault { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-art-decay] canvas { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Replace a narrow band with the same type, displaced by whole pixels. */
+  [data-slice]::after, [data-split]::before {
+    content: attr(data-slice) / "";
+    position: absolute;
+    inset: 0;
+    padding: inherit;
+    color: inherit;
+    background: black;
+    clip-path: var(--band);
+    transform: translateX(var(--offset));
+    pointer-events: none;
+    user-select: none;
+  }
+  [data-split]::before {
+    clip-path: var(--second-band);
+    transform: translateX(var(--second-offset));
+  }
+}

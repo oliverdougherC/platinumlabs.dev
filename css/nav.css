@@ -19,7 +19,8 @@
   z-index: 10;
   top: max(env(safe-area-inset-top), clamp(8px, 1.5vw, 20px));
   left: clamp(18px, 2.6vw, 44px);
-  display: flex;
+  /* Restore flex when the logo and Projects menu return. */
+  display: none;
   align-items: center;
   gap: 24px;
   font: 500 14px/1 "Helvetica Neue", Arial, sans-serif;

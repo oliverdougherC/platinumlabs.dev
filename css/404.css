@@ -1,0 +1,39 @@
+body {
+  margin: 0;
+  background: #000;
+  color: white;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  justify-items: center;
+  min-height: 100svh;
+  overflow: clip;
+}
+
+main .engraving {
+  width: min(108vw, 92svh, 1080px);
+  margin-top: -4svh;
+  mask-image: url("../assets/art/gate-edge-mask.svg");
+}
+
+h1 {
+  margin: max(-5svh, -6vw) 0 0;
+  position: relative;
+  font: 500 clamp(28px, min(4.7svh, 8vw), 64px)/1.08 "STIX Two Text", Georgia, serif;
+  text-align: center;
+  letter-spacing: -.02em;
+}
+
+a {
+  margin-top: 1.5svh;
+  padding: 15px;
+  color: #999;
+  font: 13px/1 monospace;
+  letter-spacing: .25em;
+  text-decoration: none;
+}
+
+a:is(:hover, :focus-visible) { color: white; }

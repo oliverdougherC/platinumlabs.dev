@@ -8,7 +8,7 @@ const warnings = [];
 const err = msg => errors.push(msg);
 const warn = msg => warnings.push(msg);
 
-const pages = ['index.html'];
+const pages = ['index.html', '404.html'];
 for (const project of fs.readdirSync(path.join(ROOT, 'projects'), { withFileTypes: true })) {
   if (project.isDirectory()) pages.push(`projects/${project.name}/index.html`);
 }
@@ -29,10 +29,21 @@ for (const page of pages) {
   if (!/rel="icon"/.test(html)) warn(`${page} has no favicon link.`);
 }
 
-// Warn about unused stylesheets.
+// A missing CSS mask makes an otherwise valid image disappear.
 const cssDir = path.join(ROOT, 'css');
 for (const file of fs.readdirSync(cssDir)) {
-  if (!linked.has(path.join(cssDir, file))) warn(`./css/${file} is not linked from any page.`);
+  const stylesheet = path.join(cssDir, file);
+  if (!linked.has(stylesheet)) {
+    warn(`./css/${file} is not linked from any page.`);
+    continue;
+  }
+  const css = fs.readFileSync(stylesheet, 'utf8');
+  for (const [, ref] of css.matchAll(/url\(\s*["']?([^"')\s]+)["']?\s*\)/g)) {
+    if (/^(?:[a-z]+:|#|\/\/)/i.test(ref)) continue;
+    const local = ref.split(/[?#]/)[0];
+    const asset = path.join(local.startsWith('/') ? ROOT : cssDir, local);
+    if (!fs.existsSync(asset)) err(`css/${file} references missing asset ${ref}.`);
+  }
 }
 
 /* --- report --- */

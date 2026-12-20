@@ -4,6 +4,44 @@ Run `npm run serve` from this directory and open the root URL. The home page
 and individual project pages are static files. Text beside David goes in the `portrait-copy` element in
 `index.html`. The two columns stack on small screens.
 
+## Artwork
+
+The two landscapes use Thomas Cole’s [The Consummation of Empire](https://commons.wikimedia.org/wiki/File:Cole_Thomas_The_Consummation_The_Course_of_the_Empire_1836.jpg)
+and [Desolation](https://commons.wikimedia.org/wiki/File:Cole_Thomas_The_Course_of_Empire_Desolation_1836.jpg).
+The custom 404 page uses [Gustave Doré’s engraving for Inferno, Canto III](https://commons.wikimedia.org/wiki/File:Gustave_Dor%C3%A9_-_Dante_Alighieri_-_Inferno_-_Plate_8_%28Canto_III_-_Abandon_all_hope_ye_who_enter_here%29.jpg).
+The homepage uses the finished SVGs. Only the 404 page dithers a JPEG in
+the browser. The two Cole SVGs keep the original 13 px and 22 px dot grids.
+After changing a grid or the edge decay, run `node scripts/build-hero-mask.js desolation`
+with the appropriate artwork name (`hero`, `david`, `empire`, `icarus`, `desolation` or `gate`).
+The generated masks in `assets/art/` ship with the site.
+
+## Deteriorating type
+
+Load `css/decay.css` and `js/voice.js` as on the homepage. Add `data-decay="1"`
+through `data-decay="5"` to a paragraph on black. Leave the attribute off
+for pristine text. A span with class `echo` marks a word or fragment to
+revisit. Stage 1 targets that fragment first. Stage 2 introduces permanent
+wear. Stages 3–5 add displaced rows and work best on short, plain lines.
+Stage 5 also varies the brightness between faults and periodically splits
+the entire line before dimming almost to black and recovering.
+
+Tune the `stages` table in `js/voice.js` to change pixel loss or quiet
+intervals in milliseconds. Reduced motion keeps the static wear. To
+review timing, leave the ending visible for at least 20 seconds, then
+scroll away and back. The two lines should fail independently.
+
+## Artwork deterioration
+
+The artwork and type modules share the timing and visibility controls in
+`js/decay.js`. Each `data-art-decay` wrapper selects a painting in
+`js/art-decay.js`. Keep the image's HTML dimensions equal to the SVG viewBox.
+The dot size and fault locations refer to the original image before CSS
+mirroring. The edge mask on the wrapper clips both the image and its effects.
+
+While a painting is visible, patches of missing dots spread toward a
+per-painting limit. The loss persists until reload. Displaced rows keep
+recurring after the limit. Reduced motion shows the original masked art.
+
 ## Adding a project
 
 1. Copy `projects/usb-c-psu/` to a new slug. Update the page title, heading,
