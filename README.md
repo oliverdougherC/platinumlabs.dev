@@ -1,8 +1,14 @@
 # platinumlabs.dev
 
-Run `npm run serve` from this directory and open the root URL. The home page
-and individual project pages are static files. Text beside David goes in the `portrait-copy` element in
-`index.html`. The two columns stack on small screens.
+Run `npm run serve` from this directory and open the root URL. Use `/#ending`
+to preview the last stanza and the Platinum Labs reveal. Tap or press Space
+to pause and use the arrow keys to move between scenes.
+
+The homepage player reads each `data-verse` block in `index.html` in order.
+Each direct child holds one line. The same markup serves as the illustrated
+reading page if playback is unavailable. Reduced motion starts the player paused.
+Scene timing and composition live in `js/illumination/score.js`, pixel effects
+in `light.js`, and the 160° logo arc in `rays.js`.
 
 ## Artwork
 
@@ -15,9 +21,9 @@ After changing a grid or the edge decay, run `node scripts/build-hero-mask.js de
 with the appropriate artwork name (`hero`, `david`, `empire`, `icarus`, `desolation` or `gate`).
 The generated masks in `assets/art/` ship with the site.
 
-## Deteriorating type
+## Scroll-based type effects
 
-Load `css/decay.css` and `js/voice.js` as on the homepage. Add `data-decay="1"`
+Load `css/decay.css` and `js/voice.js` on a scrolling page. Add `data-decay="1"`
 through `data-decay="5"` to a paragraph on black. Leave the attribute off
 for pristine text. A span with class `echo` marks a word or fragment to
 revisit. Stage 1 targets that fragment first. Stage 2 introduces permanent
@@ -30,7 +36,7 @@ intervals in milliseconds. Reduced motion keeps the static wear. To
 review timing, leave the ending visible for at least 20 seconds, then
 scroll away and back. The two lines should fail independently.
 
-## Artwork deterioration
+## Scroll-based artwork deterioration
 
 The artwork and type modules share the timing and visibility controls in
 `js/decay.js`. Each `data-art-decay` wrapper selects a painting in
