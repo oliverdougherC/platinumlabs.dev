@@ -1,0 +1,60 @@
+/* Keep the illustrated transcript available to screen readers during playback. */
+.playing, .playing body { height: 100%; overflow: hidden; }
+.playing #poem {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.playing #poem .wake use { animation: none; }
+
+#player { display: none; }
+.playing #player { display: block; height: 100%; overflow: hidden; }
+#wordmark { position: absolute; pointer-events: none; }
+#player canvas {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: manipulation;
+  cursor: none;
+}
+[data-paused] #player canvas { cursor: pointer; }
+
+#controls {
+  position: fixed;
+  bottom: max(env(safe-area-inset-bottom), 4vh);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  opacity: 0;
+  transition: opacity .45s;
+  pointer-events: none;
+}
+[data-paused] #controls, #controls:has(:focus-visible) { opacity: 1; pointer-events: auto; }
+#controls button { padding: 12px; background: none; border: 0; color: #888; cursor: pointer; }
+#controls button:hover, #controls button:focus-visible { color: #fff; }
+#controls svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+[data-ended] .step, body:not([data-ended]) .repeat, [data-ended] .play,
+body:not([data-paused]) .play, [data-paused] .pause { display: none; }
+
+/* Static reading layout when scripts are disabled or an asset fails to load. */
+[data-verse] > span { display: block; }
+.hero h1 { font-size: min(2.22cqw, 4.6vw); }
+.portrait-copy { font-size: min(3.09vw, 44px); }
+.descent { margin-bottom: 0; }
+.silence {
+  display: grid;
+  place-items: center;
+  min-height: 148svh;
+  text-align: center;
+  color: #ccc;
+  font: 500 clamp(24px, 2.85vw, 44px)/1.23 "STIX Two Text", Georgia, serif;
+  letter-spacing: -.02em;
+}
+.signature { display: block; width: min(78vw, 620px); margin: 45svh auto; }
+@media (max-width: 680px) {
+  .portrait-copy { font-size: min(6.4vw, 39px); }
+}
